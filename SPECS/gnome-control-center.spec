@@ -10,7 +10,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -30,6 +30,7 @@ Patch4:         0004-thunderbolt-move-to-the-Devices-page.patch
 Patch5:         0001-sharing-Enable-settings-widget-for-gnome-remote-desk.patch
 
 Patch6:         0001-wacom-Update-Test-your-settings-button-sensitivity-o.patch
+Patch7:         0001-wacom-Update-to-newer-output-setting.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -201,6 +202,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Tue Jul 23 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-5
+- Update wacom panel to newer "output" setting
+- Resolves: #1718133
+
 * Mon Feb 11 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-4
 - Update "Test your settings" wacom button sensitivity on device availability
 - Resolves: #1656995
