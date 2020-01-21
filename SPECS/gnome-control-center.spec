@@ -10,7 +10,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        4%{?dist}
+Release:        15%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -30,6 +30,20 @@ Patch4:         0004-thunderbolt-move-to-the-Devices-page.patch
 Patch5:         0001-sharing-Enable-settings-widget-for-gnome-remote-desk.patch
 
 Patch6:         0001-wacom-Update-Test-your-settings-button-sensitivity-o.patch
+Patch7:         0001-wacom-Update-to-newer-output-setting.patch
+
+# Subscription management
+Patch8:         0001-info-Add-subscription-manager-integration.patch
+
+Patch9:         0001-sharing-Fix-warning-when-disabling-sharing.patch
+Patch10:        0001-network-Use-g_signal_connect_object-when-dealing-wit.patch
+
+Patch11:        0001-common-fix-udev-based-device-removal.patch
+Patch12:        0001-network-Keep-a-ref-on-NetDeviceEthernet-while-a-edit.patch
+Patch13:        0001-network-Make-list-in-new-VPN-dialog-fill-up-space.patch
+Patch14:        0001-network-Make-IPv4-v6-pages-drive-the-scrolledwindow-.patch
+Patch15:        0001-network-Update-VPN-empty-label-status-after-removing.patch
+Patch16:        0001-network-Use-connect-object-on-signals.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -83,6 +97,8 @@ Requires: glib2%{?_isa} >= %{glib2_version}
 Requires: gnome-desktop3%{?_isa} >= %{gnome_desktop_version}
 Requires: gnome-online-accounts%{?_isa} >= %{gnome_online_accounts_version}
 Requires: gnome-settings-daemon%{?_isa} >= %{gsd_version}
+# For g-s-d subscription manager patches
+Requires: gnome-settings-daemon%{?_isa} >= 3.32.0-7
 Requires: gsettings-desktop-schemas%{?_isa} >= %{gsettings_desktop_schemas_version}
 Requires: gtk3%{?_isa} >= %{gtk3_version}
 Requires: upower%{?_isa} >= %{upower_version}
@@ -201,6 +217,50 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Dec 16 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-15
+- Fix another crash changing panel with Ethernet dialog opened
+- Resolves: #1692299
+
+* Fri Dec 13 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-14
+- Restore placeholder label after removing last VPN connection
+- Resolves: #1782425
+
+* Fri Dec 13 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-13
+- Make IPv4/v6 configuration pages scroll to focus
+- Resolves: #1671709
+
+* Fri Dec 13 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-12
+- Fix spacing in "new VPN" dialog
+- Resolves: #1656988
+
+* Wed Dec 04 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-11
+- Fix crash when changing panel with Ethernet dialog opened
+- Resolves: #1692299
+
+* Wed Dec 04 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-10
+- Fix Wacom tablet removal on wayland session
+- Resolves: #1658001
+
+* Tue Dec 03 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-9
+- Fix possible crash when closing the wifi panel
+- Resolves: #1778668
+
+* Mon Dec 01 2019 Tomas Pelka <tpelka@redhat.com> - 3.28.2-8
+- Need rebuild in correct build target
+- Resolves: #1749372
+
+* Fri Nov 29 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-7
+- Fix warning when disabling sharing
+- Resolves: #1749372
+
+* Mon Nov 18 2019 Kalev Lember <klember@redhat.com> - 3.28.2-6
+- Add subscription manager integration
+- Resolves: #1720251
+
+* Tue Jul 23 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-5
+- Update wacom panel to newer "output" setting
+- Resolves: #1718133
+
 * Mon Feb 11 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-4
 - Update "Test your settings" wacom button sensitivity on device availability
 - Resolves: #1656995
