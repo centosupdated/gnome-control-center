@@ -10,7 +10,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        15%{?dist}
+Release:        21%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -44,6 +44,13 @@ Patch13:        0001-network-Make-list-in-new-VPN-dialog-fill-up-space.patch
 Patch14:        0001-network-Make-IPv4-v6-pages-drive-the-scrolledwindow-.patch
 Patch15:        0001-network-Update-VPN-empty-label-status-after-removing.patch
 Patch16:        0001-network-Use-connect-object-on-signals.patch
+Patch17:        0001-sharing-Remember-the-password-on-remote-desktop-shar.patch
+Patch18:        0001-wacom-Pick-libwacom-s-Generic-Pen-stylus-if-tool-ID-.patch
+
+Patch20:        0001-user-Support-devices-with-more-than-5-enroll-steps.patch
+Patch21:        backport-wacom-tool-id-fixes.patch
+Patch22:        0001-power-correct-the-value-of-90-minutes-to-5400.patch
+Patch23:        0001-sound-Ensure-to-preserve-sound-theme-when-changing-f.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -217,6 +224,30 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Jun 29 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-21
+- Honor sound theme changes when changing from the default theme
+- Resolves: #1706008
+
+* Mon Jun 29 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-20
+- Fix 90min automatic sleep option to not last 80min
+- Resolves: #1706076
+
+* Fri Feb 21 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-19
+- Backport tool serial/ID detection fixes
+- Resolves: #1782517
+
+* Thu Feb 13 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-18
+- Pick "Generic Pen" correctly on unknown tool IDs
+- Resolves: #1782517
+
+* Thu Feb 13 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-17
+- Restore remote desktop password on wayland
+- Resolves: #1763207
+
+* Mon Jan 20 2020 Benjamin Berg <bberg@redhat.com> - 3.28.2-16
+- Add patch to support more than 5 enroll steps
+- Resolves: #1789474
+
 * Mon Dec 16 2019 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-15
 - Fix another crash changing panel with Ethernet dialog opened
 - Resolves: #1692299
