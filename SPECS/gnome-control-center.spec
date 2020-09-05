@@ -10,7 +10,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        21%{?dist}
+Release:        22%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -51,6 +51,8 @@ Patch20:        0001-user-Support-devices-with-more-than-5-enroll-steps.patch
 Patch21:        backport-wacom-tool-id-fixes.patch
 Patch22:        0001-power-correct-the-value-of-90-minutes-to-5400.patch
 Patch23:        0001-sound-Ensure-to-preserve-sound-theme-when-changing-f.patch
+
+Patch24:        categorize-infiniband.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -224,6 +226,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Wed Sep 02 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-22
+- Categorize Infiniband devices correctly
+  Resolves: #1826379
+
 * Mon Jun 29 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-21
 - Honor sound theme changes when changing from the default theme
 - Resolves: #1706008
