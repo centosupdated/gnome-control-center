@@ -10,7 +10,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        23%{?dist}
+Release:        24%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -228,6 +228,11 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Wed Dec 02 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-24
+- Fix crashes when updating printer entries
+- Related: #1700002
+- Resolves: #1903043
+
 * Tue Nov 24 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-23
 - Update list of printers instead of regenerating it
 - Resolves: #1700002
