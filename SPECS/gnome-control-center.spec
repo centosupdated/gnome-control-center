@@ -1,7 +1,8 @@
 %define gnome_online_accounts_version 3.25.3
 %define glib2_version 2.53.0
 %define gnome_desktop_version 3.27.90
-%define gsd_version 3.25.90
+%define gsd_version 3.32.0-13
+
 %define gsettings_desktop_schemas_version 3.27.2
 %define gtk3_version 3.22.20
 %define upower_version 0.99.6
@@ -10,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        22%{?dist}
+Release:        27%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -19,6 +20,7 @@ Source0:        https://download.gnome.org/sources/gnome-control-center/3.28/gno
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=695691
 Patch0:         distro-logo.patch
+
 # thunderbolt panel backported to 3.28.x
 # https://gitlab.gnome.org/gicmo/gnome-control-center/commits/thunderbolt_3_28_1
 Patch1:         0001-shell-Don-t-set-per-panel-icon.patch
@@ -33,7 +35,10 @@ Patch6:         0001-wacom-Update-Test-your-settings-button-sensitivity-o.patch
 Patch7:         0001-wacom-Update-to-newer-output-setting.patch
 
 # Subscription management
-Patch8:         0001-info-Add-subscription-manager-integration.patch
+Patch80001:     0001-info-Add-subscription-manager-integration.patch
+Patch80002:     0002-info-Move-helper-for-getting-subscription-status-to-.patch
+Patch80003:     0003-info-Update-registration-state-in-panel-when-it-happ.patch
+Patch80004:     0004-info-Better-support-registered-but-no-subscriptions-.patch
 
 Patch9:         0001-sharing-Fix-warning-when-disabling-sharing.patch
 Patch10:        0001-network-Use-g_signal_connect_object-when-dealing-wit.patch
@@ -53,6 +58,11 @@ Patch22:        0001-power-correct-the-value-of-90-minutes-to-5400.patch
 Patch23:        0001-sound-Ensure-to-preserve-sound-theme-when-changing-f.patch
 
 Patch24:        categorize-infiniband.patch
+
+Patch25:        printers-Update-entries.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1876291
+Patch26:        Update-translations.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -226,6 +236,27 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Mar 01 2021 Kalev Lember <klember@redhat.com> - 3.28.2-27
+- Update fr, ja, zh_CN translations
+- Resolves: #1876291
+
+* Sun Jan 24 2021 Ray Strode <rstrode@redhat.com> - 3.28.2-26
+- Support Simple Content Access from subscription manager
+  Related: #1870837
+
+* Thu Dec 03 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-25
+- Fix a leak found by Coverity
+- Related: #1700002
+
+* Wed Dec 02 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-24
+- Fix crashes when updating printer entries
+- Related: #1700002
+- Resolves: #1903043
+
+* Tue Nov 24 2020 Marek Kasik <mkasik@redhat.com> - 3.28.2-23
+- Update list of printers instead of regenerating it
+- Resolves: #1700002
+
 * Wed Sep 02 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-22
 - Categorize Infiniband devices correctly
   Resolves: #1826379
