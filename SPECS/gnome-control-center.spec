@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        27%{?dist}
+Release:        28%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -236,9 +236,13 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Mon Mar 01 2021 Kalev Lember <klember@redhat.com> - 3.28.2-27
+* Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.28.2-28
+- Update pt_BR translations
+- Resolves: #1978612
+
+* Fri Jul 02 2021 Tomas Popela <tpopela@redhat.com> - 3.28.2-27
 - Update fr, ja, zh_CN translations
-- Resolves: #1876291
+- Resolves: #1933962
 
 * Sun Jan 24 2021 Ray Strode <rstrode@redhat.com> - 3.28.2-26
 - Support Simple Content Access from subscription manager
