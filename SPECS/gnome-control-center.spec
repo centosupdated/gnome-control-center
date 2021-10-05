@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        26%{?dist}
+Release:        27%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -60,6 +60,9 @@ Patch23:        0001-sound-Ensure-to-preserve-sound-theme-when-changing-f.patch
 Patch24:        categorize-infiniband.patch
 
 Patch25:        printers-Update-entries.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1876291
+Patch26:        Update-translations.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -233,6 +236,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Mar 01 2021 Kalev Lember <klember@redhat.com> - 3.28.2-27
+- Update fr, ja, zh_CN translations
+- Resolves: #1876291
+
 * Sun Jan 24 2021 Ray Strode <rstrode@redhat.com> - 3.28.2-26
 - Support Simple Content Access from subscription manager
   Related: #1870837
