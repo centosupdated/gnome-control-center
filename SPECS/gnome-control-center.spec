@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        28%{?dist}
+Release:        29%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -63,6 +63,16 @@ Patch25:        printers-Update-entries.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1876291
 Patch26:        Update-translations.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=1938323
+Patch31:        0001-network-Populate-AP-list-from-idle-handler.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1915411
+Patch32:        0002-ce-page-security-add-SAE-support.patch
+Patch33:        0003-ce-page-details-add-SAE-support.patch
+Patch34:        0004-net-device-wifi-Decode-SAE-AP-security.patch
+Patch35:        0005-network-complete-SAE-support.patch
+Patch36:        0006-Add-support-for-Enhanced-Open-WiFi-security.patch
+
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -236,9 +246,16 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Wed Nov 10 2021 Benjamin Berg <bberg@redhat.com> - 3.28.2-29
+- Backport SAE/WPA3/OWE support
+  Resolves: #1915411
+  Resolves: #2023156
+- Add patch to fix wifi performance issue
+  Resolves: #1938323
+
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.28.2-28
 - Update pt_BR translations
-- Resolves: #1978612
+- Resolves: #2003069
 
 * Fri Jul 02 2021 Tomas Popela <tpopela@redhat.com> - 3.28.2-27
 - Update fr, ja, zh_CN translations
