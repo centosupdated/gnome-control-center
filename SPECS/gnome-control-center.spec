@@ -14,7 +14,7 @@
 
 Name:           gnome-control-center
 Version:        40.0
-Release:        16%{?dist}.1
+Release:        16%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -220,17 +220,13 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Wed Sep 15 2021 Kalev Lember <klember@redhat.com> - 40.0-16.1
-- Rebuilt
-- Related: #2002166
-
 * Tue Sep 07 2021 Kalev Lember <klember@redhat.com> - 40.0-16
 - Add desktop file keywords for subscription support
-- Resolves: #2002166
+- Resolves: #1937113
 
 * Thu Sep 02 2021 Kalev Lember <klember@redhat.com> - 40.0-15
 - Forward port subscription manager support from RHEL 8
-- Resolves: #2002166
+- Resolves: #1937113
 
 * Wed Aug 25 2021 Carlos Garnacho <cgarnach@redhat.com> - 40.0-14
 - Backport WWAN panel
