@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        28%{?dist}
+Release:        29%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -63,6 +63,9 @@ Patch25:        printers-Update-entries.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1876291
 Patch26:        Update-translations.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2024707
+Patch27:        0001-network-Populate-AP-list-from-idle-handler.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -236,6 +239,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Tue Jan 19 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-29
+- Push AP list update into idle handler
+  Resolves: #2024707
+
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.28.2-28
 - Update pt_BR translations
 - Resolves: #1978612
