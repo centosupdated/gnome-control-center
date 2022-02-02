@@ -1,7 +1,7 @@
-From f94d461b61e4c95b71234d24d86d13a35c9bf485 Mon Sep 17 00:00:00 2001
+From 17ca12acd4e0a924a1acd5107b8569dd66d368af Mon Sep 17 00:00:00 2001
 From: David Bauer <mail@david-bauer.net>
 Date: Sat, 21 Dec 2019 17:39:02 +0100
-Subject: [PATCH 3/5] ce-page-details: add SAE support
+Subject: [PATCH 3/8] ce-page-details: add SAE support
 
 (cherry picked from commit 97f6c8f53c15c7ccb9dd7a65ce1ac02ebc18a724)
 ---
@@ -33,5 +33,5 @@ index c972c0e5b..f0c594dd4 100644
          if ((wpa_flags & NM_802_11_AP_SEC_KEY_MGMT_802_1X) ||
              (rsn_flags & NM_802_11_AP_SEC_KEY_MGMT_802_1X)) {
 -- 
-2.31.1
+2.34.1
 

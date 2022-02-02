@@ -1,7 +1,7 @@
-From 8fe7fd50d06066952e21c92f37eaa4359af6d8bf Mon Sep 17 00:00:00 2001
+From f57cad1d508b4f07cc39fd6f7abedd66d1fe9b50 Mon Sep 17 00:00:00 2001
 From: David Bauer <mail@david-bauer.net>
 Date: Fri, 20 Dec 2019 19:54:01 +0100
-Subject: [PATCH 2/5] ce-page-security: add SAE support
+Subject: [PATCH 2/8] ce-page-security: add SAE support
 
 (cherry picked from commit 2e79c531942cf88051498c962116c010835ab7e1)
 ---
@@ -57,5 +57,5 @@ index d06e3aeb1..5104d7442 100644
                  CE_PAGE (page)->security_setting = NM_SETTING_WIRELESS_SECURITY_SETTING_NAME;
          }
 -- 
-2.31.1
+2.34.1
 

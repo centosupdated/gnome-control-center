@@ -1,7 +1,7 @@
-From 1a7953a72419342437c7c6ca90cccc31f2658757 Mon Sep 17 00:00:00 2001
+From 3e03aaba0453894aa0affd5b2e4f6a54794387cf Mon Sep 17 00:00:00 2001
 From: Benjamin Berg <bberg@redhat.com>
 Date: Wed, 28 Jul 2021 22:16:21 +0200
-Subject: [PATCH 1/5] network: Populate AP list from idle handler
+Subject: [PATCH 1/8] network: Populate AP list from idle handler
 
 Doing this should prevent the UI from becoming completely unusable as
 updates of the AP list should be batched up rather than processed
@@ -11,7 +11,7 @@ sequentially.
  1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/panels/network/net-device-wifi.c b/panels/network/net-device-wifi.c
-index 313e9ab8c..1f0e4832e 100644
+index 313e9ab8c..33758e499 100644
 --- a/panels/network/net-device-wifi.c
 +++ b/panels/network/net-device-wifi.c
 @@ -64,6 +64,7 @@ struct _NetDeviceWifiPrivate
@@ -64,10 +64,10 @@ index 313e9ab8c..1f0e4832e 100644
 +        if (device_wifi->priv->populate_ap_list_idle_id != 0)
 +                return;
 +
-+        device_wifi->priv->populate_ap_list_idle_id = g_idle_add (populate_ap_list_idle, device_wifi);
++        device_wifi->priv->populate_ap_list_idle_id = g_idle_add ((GSourceFunc) populate_ap_list_idle, device_wifi);
  }
  
  static void
 -- 
-2.31.1
+2.34.1
 

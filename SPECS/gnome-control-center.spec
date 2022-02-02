@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        29%{?dist}
+Release:        30%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -72,6 +72,9 @@ Patch33:        0003-ce-page-details-add-SAE-support.patch
 Patch34:        0004-net-device-wifi-Decode-SAE-AP-security.patch
 Patch35:        0005-network-complete-SAE-support.patch
 Patch36:        0006-Add-support-for-Enhanced-Open-WiFi-security.patch
+Patch37:        0007-network-Fix-connection-selection-and-SSID-display-fo.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1938944
+Patch38:        0008-network-Fix-saving-passwords-for-non-wifi-connection.patch
 
 
 BuildRequires:  chrpath
@@ -246,6 +249,12 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Tue Jan 04 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-30
+- Fix connection list AP selection and SSID display for OWE
+  Resolves: #2023156
+- Fix saving passwords for non-wifi connections
+  Resolves: #1938944
+
 * Wed Nov 10 2021 Benjamin Berg <bberg@redhat.com> - 3.28.2-29
 - Backport SAE/WPA3/OWE support
   Resolves: #1915411

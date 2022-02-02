@@ -1,7 +1,7 @@
-From 2fe515d0ac3ba9f7ebe0de180a949de8a7cc0d2b Mon Sep 17 00:00:00 2001
+From 0904ae538704409c19c08c88957ff4283d4a152d Mon Sep 17 00:00:00 2001
 From: Benjamin Berg <bberg@redhat.com>
 Date: Tue, 2 Feb 2021 17:27:05 +0100
-Subject: [PATCH 4/5] net-device-wifi: Decode SAE AP security
+Subject: [PATCH 4/8] net-device-wifi: Decode SAE AP security
 
 Decode this information for the wireless row. Note that we don't really
 need this, as it would incorrectly select WPA2 which results in the same
@@ -13,7 +13,7 @@ Based on upstream commit da0c45f2ab2b7b78695cfff9d6b7a2b045340ac7
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/panels/network/net-device-wifi.c b/panels/network/net-device-wifi.c
-index 1f0e4832e..af0e89733 100644
+index 33758e499..da1e4837a 100644
 --- a/panels/network/net-device-wifi.c
 +++ b/panels/network/net-device-wifi.c
 @@ -46,7 +46,8 @@ typedef enum {
@@ -38,5 +38,5 @@ index 1f0e4832e..af0e89733 100644
                  type = NM_AP_SEC_WPA2;
  
 -- 
-2.31.1
+2.34.1
 

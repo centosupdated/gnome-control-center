@@ -1,7 +1,7 @@
-From c95964913893c6dca47e2987eb75730229ae1658 Mon Sep 17 00:00:00 2001
+From 73fb050f06649e717aea5654394fe45cd921d4df Mon Sep 17 00:00:00 2001
 From: David Bauer <mail@david-bauer.net>
 Date: Fri, 17 Jul 2020 03:41:44 +0000
-Subject: [PATCH] Add support for Enhanced Open WiFi security
+Subject: [PATCH 6/8] Add support for Enhanced Open WiFi security
 
 (cherry picked from commit 1d0b664f7c5e38e9d8933956c1cc4661244edb7d)
 ---
@@ -75,7 +75,7 @@ index 37b1e1286..52efb9da1 100644
              default_type == NMU_SEC_WPA2_PSK) {
                  CE_PAGE (page)->security_setting = NM_SETTING_WIRELESS_SECURITY_SETTING_NAME;
 diff --git a/panels/network/net-device-wifi.c b/panels/network/net-device-wifi.c
-index af0e89733..86291c08d 100644
+index da1e4837a..fc2fba63f 100644
 --- a/panels/network/net-device-wifi.c
 +++ b/panels/network/net-device-wifi.c
 @@ -47,7 +47,8 @@ typedef enum {
@@ -110,5 +110,5 @@ index af0e89733..86291c08d 100644
                  } else {
                          widget = gtk_label_new ("");
 -- 
-2.31.1
+2.34.1
 
