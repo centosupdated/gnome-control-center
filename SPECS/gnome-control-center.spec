@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        30%{?dist}
+Release:        31%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -76,6 +76,8 @@ Patch37:        0007-network-Fix-connection-selection-and-SSID-display-fo.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1938944
 Patch38:        0008-network-Fix-saving-passwords-for-non-wifi-connection.patch
 
+# Backport monitor config policy (#2001655)
+Patch39:        0001-display-Only-display-configuration-options-if-apply-.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -249,6 +251,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Fri Feb 04 2022 Jonas Ådahl <jadahl@redhat.com> - 3.28.3-31
+- Backport monitor config policy
+  Resolves: #2001655
+
 * Tue Jan 04 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-30
 - Fix connection list AP selection and SSID display for OWE
   Resolves: #2023156
