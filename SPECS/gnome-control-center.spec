@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        31%{?dist}
+Release:        32%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -78,6 +78,8 @@ Patch38:        0008-network-Fix-saving-passwords-for-non-wifi-connection.patch
 
 # Backport monitor config policy (#2001655)
 Patch39:        0001-display-Only-display-configuration-options-if-apply-.patch
+
+Patch40:        0001-displays-Don-t-enlarge-display-panel-artificially.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -251,6 +253,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Thu Feb 10 2022 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-32
+- Make displays panel able to fit in 800x600 resolution
+  Resolves: #1893650
+
 * Fri Feb 04 2022 Jonas Ådahl <jadahl@redhat.com> - 3.28.3-31
 - Backport monitor config policy
   Resolves: #2001655
