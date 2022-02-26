@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        32%{?dist}
+Release:        33%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -80,6 +80,9 @@ Patch38:        0008-network-Fix-saving-passwords-for-non-wifi-connection.patch
 Patch39:        0001-display-Only-display-configuration-options-if-apply-.patch
 
 Patch40:        0001-displays-Don-t-enlarge-display-panel-artificially.patch
+
+# Workaround for libnma not handling OWE https://gitlab.gnome.org/GNOME/libnma/-/issues/9
+Patch41:        0001-network-Fix-OWE-settings.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -253,6 +256,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-33
+- Work around libnma not handling OWE
+  Related: #2023156
+
 * Thu Feb 10 2022 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-32
 - Make displays panel able to fit in 800x600 resolution
   Resolves: #1893650
