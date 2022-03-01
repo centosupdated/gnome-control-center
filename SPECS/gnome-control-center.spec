@@ -14,7 +14,7 @@
 
 Name:           gnome-control-center
 Version:        40.0
-Release:        16%{?dist}
+Release:        21%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -31,6 +31,12 @@ Patch1:         gnome-control-center-Drop-the-unused-build-dependency-on-Grilo.p
 Patch2:         power-profiles-backport.patch
 Patch3:         wwan-backport-gnome-40.patch
 Patch4:         subscription-manager-support.patch
+Patch5:         application-use-icon-name-that-exists.patch
+Patch6:         backport-multitasking-panel.patch
+Patch7:         rpminspect-desktop-fixes.patch
+
+# Backport monitor config policy (#2046159)
+Patch8:         0001-display-Only-display-configuration-options-if-apply-.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -220,6 +226,26 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Fri Feb 04 2022 Jonas Ådahl <tpopela@redhat.com> - 40.0-21
+- Backport monitor config policy
+  Resolves: #2046159
+
+* Wed Feb 02 2022 Tomas Popela <tpopela@redhat.com> - 40.0-20
+- Fix rpminspect desktop files warnings
+- Resolves: #2041348
+
+* Fri Jan 28 2022 Felipe Borges <feborges@redhat.com> - 40.0-19
+- Backport Multitasking panel
+- Resolves: #2047723
+
+* Thu Jan 20 2022 Felipe Borges <feborges@redhat.com> - 40.0-18
+- Fix typo in the previous patch
+- Resolves: #2041348
+
+* Fri Jan 14 2022 Felipe Borges <feborges@redhat.com> - 40.0-17
+- Set an existing Icon name in the Applications' panel desktop file
+- Resolves: #2041348
+
 * Tue Sep 07 2021 Kalev Lember <klember@redhat.com> - 40.0-16
 - Add desktop file keywords for subscription support
 - Resolves: #1937113
