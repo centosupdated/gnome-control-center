@@ -14,7 +14,7 @@
 
 Name:           gnome-control-center
 Version:        40.0
-Release:        21%{?dist}
+Release:        23%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -37,6 +37,9 @@ Patch7:         rpminspect-desktop-fixes.patch
 
 # Backport monitor config policy (#2046159)
 Patch8:         0001-display-Only-display-configuration-options-if-apply-.patch
+
+# Workaround for libnma not handling OWE https://gitlab.gnome.org/GNOME/libnma/-/issues/9
+Patch9:         0001-network-Fix-OWE-settings.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -226,6 +229,15 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Mar 14 2022 Felipe Borges <feborges@redhat.com> - 40.0-23
+- Backport translations for Multitasking panel
+- Make Multitasking panel capable of handling Right-to-Left locales
+  Resolves: #2049524
+
+* Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 40.0-22
+- Work around libnma not handling OWE
+  Resolves: #2058163
+
 * Fri Feb 04 2022 Jonas Ådahl <tpopela@redhat.com> - 40.0-21
 - Backport monitor config policy
   Resolves: #2046159
