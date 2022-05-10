@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        29%{?dist}
+Release:        33%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -64,8 +64,25 @@ Patch25:        printers-Update-entries.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=1876291
 Patch26:        Update-translations.patch
 
-# https://bugzilla.redhat.com/show_bug.cgi?id=2024707
-Patch27:        0001-network-Populate-AP-list-from-idle-handler.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1938323
+Patch31:        0001-network-Populate-AP-list-from-idle-handler.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1915411
+Patch32:        0002-ce-page-security-add-SAE-support.patch
+Patch33:        0003-ce-page-details-add-SAE-support.patch
+Patch34:        0004-net-device-wifi-Decode-SAE-AP-security.patch
+Patch35:        0005-network-complete-SAE-support.patch
+Patch36:        0006-Add-support-for-Enhanced-Open-WiFi-security.patch
+Patch37:        0007-network-Fix-connection-selection-and-SSID-display-fo.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=1938944
+Patch38:        0008-network-Fix-saving-passwords-for-non-wifi-connection.patch
+
+# Backport monitor config policy (#2001655)
+Patch39:        0001-display-Only-display-configuration-options-if-apply-.patch
+
+Patch40:        0001-displays-Don-t-enlarge-display-panel-artificially.patch
+
+# Workaround for libnma not handling OWE https://gitlab.gnome.org/GNOME/libnma/-/issues/9
+Patch41:        0001-network-Fix-OWE-settings.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -239,13 +256,34 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Tue Jan 19 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-29
-- Push AP list update into idle handler
-  Resolves: #2024707
+* Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-33
+- Work around libnma not handling OWE
+  Related: #2023156
+
+* Thu Feb 10 2022 Carlos Garnacho <cgarnach@redhat.com> - 3.28.2-32
+- Make displays panel able to fit in 800x600 resolution
+  Resolves: #1893650
+
+* Fri Feb 04 2022 Jonas Ådahl <jadahl@redhat.com> - 3.28.3-31
+- Backport monitor config policy
+  Resolves: #2001655
+
+* Tue Jan 04 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-30
+- Fix connection list AP selection and SSID display for OWE
+  Resolves: #2023156
+- Fix saving passwords for non-wifi connections
+  Resolves: #1938944
+
+* Wed Nov 10 2021 Benjamin Berg <bberg@redhat.com> - 3.28.2-29
+- Backport SAE/WPA3/OWE support
+  Resolves: #1915411
+  Resolves: #2023156
+- Add patch to fix wifi performance issue
+  Resolves: #1938323
 
 * Fri Sep 10 2021 Kalev Lember <klember@redhat.com> - 3.28.2-28
 - Update pt_BR translations
-- Resolves: #1978612
+- Resolves: #2003069
 
 * Fri Jul 02 2021 Tomas Popela <tpopela@redhat.com> - 3.28.2-27
 - Update fr, ja, zh_CN translations
