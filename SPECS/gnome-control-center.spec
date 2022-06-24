@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        33%{?dist}.1
+Release:        34%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -260,9 +260,9 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Wed Jun 22 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.2-33.1
+* Wed Jun 22 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.2-34
 - Remove timezone boundaries
-  Resolves: #2099774
+  Resolves: #2097839
 
 * Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-33
 - Work around libnma not handling OWE
