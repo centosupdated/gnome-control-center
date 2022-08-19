@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        35%{?dist}
+Release:        36%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -263,6 +263,10 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Mon Aug 15 2022 Felipe Borges <feborges@redhat.com> - 3.28.2-36
+- Update airplane mode fix to synchronize with system changes
+  Resolves: #2079139
+
 * Fri Jul 15 2022 Felipe Borges <feborges@redhat.com> - 3.28.2-35
 - Fix issue with the airplane mode toggle visibility on Wifi panel
   Resolves: #2079139
