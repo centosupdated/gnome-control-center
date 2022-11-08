@@ -11,7 +11,7 @@
 
 Name:           gnome-control-center
 Version:        3.28.2
-Release:        33%{?dist}.1
+Release:        36%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -86,6 +86,9 @@ Patch41:        0001-network-Fix-OWE-settings.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2097839
 Patch42:        0001-timezone-use-blank-map.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2079139
+Patch43:        0001-wifi-Move-airplane-mode-widget-above-the-main-stack.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -260,9 +263,17 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Wed Jun 22 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.2-33.1
+* Mon Aug 15 2022 Felipe Borges <feborges@redhat.com> - 3.28.2-36
+- Update airplane mode fix to synchronize with system changes
+  Resolves: #2079139
+
+* Fri Jul 15 2022 Felipe Borges <feborges@redhat.com> - 3.28.2-35
+- Fix issue with the airplane mode toggle visibility on Wifi panel
+  Resolves: #2079139
+
+* Wed Jun 22 2022 Michael Catanzaro <mcatanzaro@redhat.com> - 3.28.2-34
 - Remove timezone boundaries
-  Resolves: #2099774
+  Resolves: #2097839
 
 * Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 3.28.2-33
 - Work around libnma not handling OWE
