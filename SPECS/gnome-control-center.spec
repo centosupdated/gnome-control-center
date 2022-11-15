@@ -14,7 +14,7 @@
 
 Name:           gnome-control-center
 Version:        40.0
-Release:        23%{?dist}.1
+Release:        27%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -43,6 +43,10 @@ Patch9:         0001-network-Fix-OWE-settings.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=2097838
 Patch10:        gnome-control-center-timezones.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2061182
+Patch11:        change-device-name-with-enter-key.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2057154
+Patch12:        display-infobar-if-night-light-unsupported.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -233,14 +237,26 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
-* Wed Jun 22 2022 Tomas Popela <tpopela@redhat.com> - 40.0-23.1
-- Remove timezone boundaries
-- Resolves: rhbz#2099773
+* Mon Aug 01 2022 Felipe Borges <feborges@redhat.com> - 40.0-27
+- Show infobar if night light isn't supported
+  Resolves: rhbz#2057154
 
-* Mon Mar 14 2022 Felipe Borges <feborges@redhat.com> - 40.0-23
+* Mon Aug 01 2022 Felipe Borges <feborges@redhat.com> - 40.0-26
+- Allow changing "Device Name" by pressing "Enter"
+  Resolves: rhbz#2061182
+
+* Fri Jul 09 2022 Felipe Borges <feborges@redhat.com> - 40.0-25
 - Backport translations for Multitasking panel
 - Make Multitasking panel capable of handling Right-to-Left locales
-  Resolves: #2049524
+  Resolves: #2105228
+
+* Wed Jun 22 2022 Tomas Popela <tpopela@redhat.com> - 40.0-24
+- Bump the release to fix upgrades
+- Related: rhbz#2097838
+
+* Wed Jun 22 2022 Tomas Popela <tpopela@redhat.com> - 40.0-23
+- Remove timezone boundaries
+- Resolves: rhbz#2097838
 
 * Thu Feb 24 2022 Benjamin Berg <bberg@redhat.com> - 40.0-22
 - Work around libnma not handling OWE
