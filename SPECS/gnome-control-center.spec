@@ -14,7 +14,7 @@
 
 Name:           gnome-control-center
 Version:        40.0
-Release:        27%{?dist}
+Release:        29%{?dist}
 Summary:        Utilities to configure the GNOME desktop
 
 License:        GPLv2+ and CC-BY-SA
@@ -47,6 +47,11 @@ Patch10:        gnome-control-center-timezones.patch
 Patch11:        change-device-name-with-enter-key.patch
 # https://bugzilla.redhat.com/show_bug.cgi?id=2057154
 Patch12:        display-infobar-if-night-light-unsupported.patch
+# https://bugzilla.redhat.com/show_bug.cgi?id=2110581
+Patch13:        gnome-control-center-wwan-5g-support.patch
+
+# https://bugzilla.redhat.com/show_bug.cgi?id=2168686
+Patch14:        0001-shell-Avoid-handling-map-events-from-other-windows.patch
 
 BuildRequires:  chrpath
 BuildRequires:  cups-devel
@@ -237,6 +242,14 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 %dir %{_datadir}/gnome/wm-properties
 
 %changelog
+* Fri Feb 10 2023 Felipe Borges <feborges@redhat.com> - 40.0-29
+- Fix keyboard accessibility of screen resolution list
+  Resolves: rhbz#2168686
+
+* Wed Oct 26 2022 Felipe Borges <feborges@redhat.com> - 40.0-28
+- Support WWAN 5G connections
+  Resolves: rhbz#2110581
+
 * Mon Aug 01 2022 Felipe Borges <feborges@redhat.com> - 40.0-27
 - Show infobar if night light isn't supported
   Resolves: rhbz#2057154
@@ -245,7 +258,7 @@ chrpath --delete $RPM_BUILD_ROOT%{_bindir}/gnome-control-center
 - Allow changing "Device Name" by pressing "Enter"
   Resolves: rhbz#2061182
 
-* Fri Jul 09 2022 Felipe Borges <feborges@redhat.com> - 40.0-25
+* Fri Jul 08 2022 Felipe Borges <feborges@redhat.com> - 40.0-25
 - Backport translations for Multitasking panel
 - Make Multitasking panel capable of handling Right-to-Left locales
   Resolves: #2105228
